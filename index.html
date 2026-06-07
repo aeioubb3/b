@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ซองจดหมาย</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #f2f2f2;
+    background: #ffb6c1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .container {
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  label {
+    margin: 0 10px;
+    font-size: 16px;
+  }
+
+  /* ===== ซอง ===== */
+  .envelope {
+    width: 80vw;
+    max-width: 260px;
+    height: 150px;
+    background: #d9534f;
+    margin: 20px auto;
+    position: relative;
+    border-radius: 5px;
+
+    transform: translateY(55px);
+    cursor: pointer;
+  }
+
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 80px solid #c9302c;
+
+    transform-origin: top;
+    transition: 0.5s;
+  }
+
+  .letter {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+
+    height: 70%;
+    background: white;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box;
+
+    display: none;
+    font-size: 14px;
+  }
+
+  /* เปิดซอง */
+  .envelope.open .flap {
+    transform: rotateX(180deg);
+  }
+
+  .envelope.open .letter {
+    display: block;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h3>วันนี้พี่ภูมิเหนื่อยไหมม?</h3>
+
+  <label>
+    <input type="radio" name="feel" value="tired"> เหนื่อยมัก
+  </label>
+
+  <label>
+    <input type="radio" name="feel" value="not"> ไม่เหนื่อยเลอ
+  </label>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter" id="letter"></div>
+  </div>
+
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+
+envelope.addEventListener("click", () => {
+  const choice = document.querySelector('input[name="feel"]:checked');
+
+  // ยังไม่เลือก
+  if (!choice) {
+    alert("พี่ภูมิต้องเลือกก่อนน");
+    return;
+  }
+
+  // ถ้ากำลังเปิด → ปิด
+  if (envelope.classList.contains("open")) {
+    envelope.classList.remove("open");
+    letter.innerHTML = "";
+    return;
+  }
+
+  // เปิดซอง
+  envelope.classList.add("open");
+
+  if (choice.value === "tired") {
+    letter.innerHTML = "โอ๋ๆๆ ถ้าพี่ภูมิเหนื่อยก็พักได้เลยนะ วันนี้พี่ภูมิเก่งที่สุดเลยย ไม่ต้องฝืนเลยนะ เหนื่อยก็พักได้เลยย เป็นคนเก่งมาทั้งวันแย้ว หนูอยู่ข้างพี่ภูมิสัมเหมออ ❤︎ ";
+  } else {
+    letter.innerHTML = "เย้ แต่คงเหนื่อยนิดนึงล่ะสิ้ แต่ดีแล้วที่ไม่เหนื่อยเยอะะ งั้นวันนี้ก็ขอให้เป็นวันที่ดีของพี่ภูมินะ ขอให้พี่ภูมิกินอิ่มนอนหลับบ มีแต่เรื่องที่ทำให้ยิ้มได้เย้อๆๆ ";
+  }
+});
+</script>
+
+</body>
+</html>
