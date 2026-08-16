@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>พี่โฮมว่าหนูน่ารักแมะ</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+
+            min-height: 100vh;
+            min-height: 100dvh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family:
+                Arial,
+                "Noto Sans Thai",
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffd6e7,
+                    #fff0f6
+                );
+
+            overflow: hidden;
+        }
+
+
+        /* =========================
+           หน้าหลัก
+        ========================= */
+
+        .container {
+
+            width: 92%;
+            max-width: 720px;
+
+            text-align: center;
+
+            padding: 25px 15px;
+
+            position: relative;
+
+            z-index: 10;
+        }
+
+
+        /* =========================
+           ตัวการ์ตูน
+        ========================= */
+
+        .character {
+
+            font-size:
+                clamp(
+                    70px,
+                    17vw,
+                    125px
+                );
+
+            line-height: 1;
+
+            margin-bottom: 15px;
+
+            animation:
+                bounce 1.5s infinite;
+
+            transition:
+                all 0.3s ease;
+        }
+
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-12px);
+            }
+        }
+
+
+        /* =========================
+           คำถาม
+        ========================= */
+
+        h1 {
+
+            color: #ff4f87;
+
+            font-size:
+                clamp(
+                    28px,
+                    6vw,
+                    48px
+                );
+
+            line-height: 1.2;
+
+            margin: 10px 0;
+
+            transition:
+                all 0.3s ease;
+        }
+
+
+        .question-big {
+
+            font-size:
+                clamp(
+                    40px,
+                    10vw,
+                    80px
+                ) !important;
+
+            line-height:
+                1.05;
+
+            font-weight:
+                900;
+
+            color:
+                #ff3f7f;
+
+            text-shadow:
+                3px 3px 0 #ffd1e1;
+        }
+
+
+        .subtitle {
+
+            color: #777;
+
+            font-size:
+                clamp(
+                    16px,
+                    3.5vw,
+                    22px
+                );
+
+            line-height:
+                1.5;
+
+            margin-bottom:
+                28px;
+        }
+
+
+        /* =========================
+           ปุ่ม
+        ========================= */
+
+        .buttons {
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            align-items:
+                center;
+
+            gap:
+                15px;
+
+            flex-wrap:
+                wrap;
+
+            width:
+                100%;
+
+            min-height:
+                100px;
+        }
+
+
+        button {
+
+            border:
+                none;
+
+            border-radius:
+                50px;
+
+            min-height:
+                58px;
+
+            padding:
+                15px 28px;
+
+            font-size:
+                21px;
+
+            font-weight:
+                bold;
+
+            cursor:
+                pointer;
+
+            box-shadow:
+                0 8px 20px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.13
+                );
+
+            transition:
+                all 0.3s ease;
+
+            max-width:
+                88vw;
+        }
+
+
+        /* =========================
+           ปุ่มน่ารัก
+        ========================= */
+
+        #cuteBtn {
+
+            width:
+                190px;
+
+            background:
+                #ff4f87;
+
+            color:
+                white;
+        }
+
+
+        #cuteBtn:hover {
+
+            background:
+                #ff2870;
+
+            transform:
+                scale(1.05);
+        }
+
+
+        /* =========================
+           ปุ่มไม่น่ารัก
+        ========================= */
+
+        #notCuteBtn {
+
+            width:
+                190px;
+
+            background:
+                white;
+
+            color:
+                #555;
+        }
+
+
+        #notCuteBtn:hover {
+
+            background:
+                #f4f4f4;
+
+            transform:
+                scale(1.05);
+        }
+
+
+        /* =========================
+           Animation ปุ่มโต
+        ========================= */
+
+        .grow {
+
+            animation:
+                buttonGrow
+                0.4s ease;
+        }
+
+
+        @keyframes buttonGrow {
+
+            0% {
+                transform:
+                    scale(0.7);
+            }
+
+            60% {
+                transform:
+                    scale(1.08);
+            }
+
+            100% {
+                transform:
+                    scale(1);
+            }
+        }
+
+
+        /* =========================
+           GIF POPUP
+        ========================= */
+
+        .gif-popup {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            align-items:
+                center;
+
+            padding:
+                15px;
+
+            background:
+                rgba(
+                    255,
+                    214,
+                    231,
+                    0.88
+                );
+
+            z-index:
+                999;
+
+            opacity:
+                0;
+
+            visibility:
+                hidden;
+
+            pointer-events:
+                none;
+
+            transition:
+                opacity 0.3s ease;
+        }
+
+
+        .gif-popup.show {
+
+            opacity:
+                1;
+
+            visibility:
+                visible;
+
+            pointer-events:
+                auto;
+        }
+
+
+        .gif-box {
+
+            width:
+                min(
+                    88vw,
+                    470px
+                );
+
+            background:
+                white;
+
+            padding:
+                10px;
+
+            border-radius:
+                25px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.3
+                );
+
+            text-align:
+                center;
+
+            transform:
+                scale(0.3);
+
+            transition:
+                transform 0.35s ease;
+        }
+
+
+        .gif-popup.show
+        .gif-box {
+
+            transform:
+                scale(1);
+        }
+
+
+        .gif-box img {
+
+            display:
+                block;
+
+            width:
+                100%;
+
+            max-height:
+                58vh;
+
+            object-fit:
+                contain;
+
+            border-radius:
+                18px;
+        }
+
+
+        .gif-text {
+
+            color:
+                #ff4f87;
+
+            font-size:
+                clamp(
+                    24px,
+                    6vw,
+                    38px
+                );
+
+            font-weight:
+                900;
+
+            line-height:
+                1.3;
+
+            padding:
+                10px 5px 5px;
+        }
+
+
+        /* =========================
+           😡 หน้าโกรธด้านหลัง
+        ========================= */
+
+        .angry {
+
+            position:
+                fixed;
+
+            pointer-events:
+                none;
+
+            z-index:
+                2;
+
+            animation:
+                angryFloat
+                2.2s
+                linear
+                forwards;
+
+            user-select:
+                none;
+        }
+
+
+        @keyframes angryFloat {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    rotate(0deg)
+                    scale(0.6);
+
+                opacity:
+                    0;
+            }
+
+            15% {
+
+                opacity:
+                    1;
+            }
+
+            50% {
+
+                transform:
+                    translateY(-160px)
+                    rotate(15deg)
+                    scale(1.1);
+
+                opacity:
+                    1;
+            }
+
+            100% {
+
+                transform:
+                    translateY(-360px)
+                    rotate(-15deg)
+                    scale(1.5);
+
+                opacity:
+                    0;
+            }
+        }
+
+
+        /* =========================
+           📱 มือถือ
+        ========================= */
+
+        @media (
+            max-width: 600px
+        ) {
+
+            .container {
+
+                width:
+                    94%;
+
+                padding:
+                    15px 8px;
+            }
+
+
+            .character {
+
+                font-size:
+                    clamp(
+                        65px,
+                        22vw,
+                        100px
+                    );
+            }
+
+
+            h1 {
+
+                font-size:
+                    clamp(
+                        27px,
+                        8vw,
+                        37px
+                    );
+            }
+
+
+            .question-big {
+
+                font-size:
+                    clamp(
+                        38px,
+                        12vw,
+                        65px
+                    ) !important;
+            }
+
+
+            .subtitle {
+
+                font-size:
+                    16px;
+
+                margin-bottom:
+                    20px;
+            }
+
+
+            .buttons {
+
+                flex-direction:
+                    column;
+
+                gap:
+                    10px;
+            }
+
+
+            button {
+
+                font-size:
+                    18px;
+
+                min-height:
+                    54px;
+            }
+
+
+            #cuteBtn,
+            #notCuteBtn {
+
+                width:
+                    170px;
+            }
+
+
+            .gif-box {
+
+                width:
+                    90vw;
+            }
+        }
+
+
+        /* =========================
+           จอเตี้ย
+        ========================= */
+
+        @media (
+            max-height: 650px
+        ) {
+
+            .container {
+
+                padding:
+                    8px;
+            }
+
+
+            .character {
+
+                font-size:
+                    60px;
+
+                margin-bottom:
+                    5px;
+            }
+
+
+            h1 {
+
+                margin:
+                    5px 0;
+            }
+
+
+            .subtitle {
+
+                margin-bottom:
+                    12px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         หน้าหลัก
+    ========================= -->
+
+    <div
+        class="container"
+        id="mainPage"
+    >
+
+
+        <div
+            class="character"
+            id="character"
+        >
+            🥺
+        </div>
+
+
+        <h1 id="question">
+
+            พี่โฮม หนูน่ารักไหม? 
+
+        </h1>
+
+
+        <div
+            class="subtitle"
+            id="subtitle"
+        >
+
+            ตอบดีๆเข้าใจแมะ
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button id="cuteBtn">
+
+                น่ารัก 💗
+
+            </button>
+
+
+            <button id="notCuteBtn">
+
+                ไม่น่ารัก 💔
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         GIF POPUP
+    ========================= -->
+
+    <div
+        class="gif-popup"
+        id="gifPopup"
+    >
+
+        <div class="gif-box">
+
+            <img
+                id="gifImage"
+                src=""
+                alt="reaction"
+            >
+
+
+            <div
+                class="gif-text"
+                id="gifText"
+            >
+
+                ขี้โม้อะ 😏
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* =================================
+           ELEMENTS
+        ================================= */
+
+        const cuteBtn =
+            document.getElementById(
+                "cuteBtn"
+            );
+
+        const notCuteBtn =
+            document.getElementById(
+                "notCuteBtn"
+            );
+
+        const character =
+            document.getElementById(
+                "character"
+            );
+
+        const question =
+            document.getElementById(
+                "question"
+            );
+
+        const subtitle =
+            document.getElementById(
+                "subtitle"
+            );
+
+        const gifPopup =
+            document.getElementById(
+                "gifPopup"
+            );
+
+        const gifImage =
+            document.getElementById(
+                "gifImage"
+            );
+
+        const gifText =
+            document.getElementById(
+                "gifText"
+            );
+
+
+        /* =================================
+           🎬 GIF ฝั่งน่ารัก
+        ================================= */
+
+        const cuteGifs = [
+
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWd2OWg3OHpjYms1Yjd2MW4xcWhndHo5b3Y2ZzBleHZhM3J6Znd4bCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/jQOXwVmKpSgxavUOBG/giphy.gif",
+
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dWZldnd0eXE5dmhwaTBzdnNvdGRuNGpwNXpiZHJtNDRmMnZscjcycCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/saGNhyLDZXrCCBhJgH/giphy.gif",
+
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2Z5dGY0Y2F3ODUzand4emFtODF4dGF6eTlxY3hyb3BoMzg2ZnE1aSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/m57V9aC0SjGe0y01y6/giphy.gif",
+
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dWZldnd0eXE5dmhwaTBzdnNvdGRuNGpwNXpiZHJtNDRmMnZscjcycCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/GjgeJSoC6hyPtiF7gd/giphy.gif",
+
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWd2OWg3OHpjYms1Yjd2MW4xcWhndHo5b3Y2ZzBleHZhM3J6Znd4bCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/uxLkV9IRFvuKzsCAhA/giphy.gif",
+
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dWZldnd0eXE5dmhwaTBzdnNvdGRuNGpwNXpiZHJtNDRmMnZscjcycCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/W0UUSY9uykDuUgVXaO/giphy.gif",
+            
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWd2OWg3OHpjYms1Yjd2MW4xcWhndHo5b3Y2ZzBleHZhM3J6Znd4bCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/eedOKWLqeQc8roCkWg/giphy.gif"
+        ];
+
+
+        /* =================================
+           💔 GIF ไม่น่ารัก
+        ================================= */
+
+        const notCuteGif =
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWd2OWg3OHpjYms1Yjd2MW4xcWhndHo5b3Y2ZzBleHZhM3J6Znd4bCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/x5S3P0yiM5yZXtwOjt/giphy.gif";
+
+
+        /* =================================
+           🔥 อิโมจิด้านบน
+        ================================= */
+
+        const roundEmojis = [
+
+            "🔥",
+
+            "🔥🔥",
+
+            "🔥🔥🔥",
+
+            "🔥🔥🔥🔥",
+
+            "🔥🔥🔥🔥🔥"
+
+        ];
+
+
+        /* =================================
+           ตัวนับ
+        ================================= */
+
+        let cuteCount = 0;
+
+        let notCuteClicked = false;
+
+
+        /* =================================
+           💗 กดน่ารัก
+        ================================= */
+
+        cuteBtn.addEventListener(
+            "click",
+            function () {
+
+                if (notCuteClicked)
+                    return;
+
+
+                cuteCount++;
+
+
+                /* สุ่ม GIF */
+
+                const randomGif =
+                    cuteGifs[
+                        Math.floor(
+                            Math.random()
+                            * cuteGifs.length
+                        )
+                    ];
+
+
+                /* ======================
+                   ข้อความใน GIF
+                ====================== */
+
+                let text;
+
+
+                if (cuteCount === 1) {
+
+                    text =
+                        "ขี้โม้อะ";
+
+                }
+
+                else if (cuteCount === 2) {
+
+                    text =
+                        "ขี้โม้อีกละ";
+
+                }
+
+                else if (cuteCount === 3) {
+
+                    text =
+                        "พี่โฮมขี้โม้มากไปละนะ";
+
+                }
+
+                else if (cuteCount === 4) {
+
+                    text =
+                        "ไม่เชื่อหรอกกก";
+
+                }
+
+                else {
+
+                    text =
+                        "หมดโอกาสตอบละ<br>" +
+                        "สรุปพี่โฮมขี้โม้ ชิชะ";
+                }
+
+
+                /* ======================
+                   อิโมจิ
+                ====================== */
+
+                character.innerHTML =
+                    roundEmojis[
+                        Math.min(
+                            cuteCount - 1,
+                            roundEmojis.length - 1
+                        )
+                    ];
+
+
+                /* ======================
+                   GIF
+                ====================== */
+
+                gifImage.src =
+                    randomGif;
+
+                gifText.innerHTML =
+                    text;
+
+                gifPopup.classList.add(
+                    "show"
+                );
+
+
+                /* ======================
+                   ปุ่มขยาย
+                ====================== */
+
+                const maxWidth =
+                    Math.min(
+                        window.innerWidth * 0.88,
+                        620
+                    );
+
+
+                let newWidth =
+                    190 +
+                    (cuteCount - 1) * 85;
+
+
+                newWidth =
+                    Math.min(
+                        newWidth,
+                        maxWidth
+                    );
+
+
+                cuteBtn.style.width =
+                    newWidth + "px";
+
+
+                let newFont =
+                    21 +
+                    (cuteCount - 1) * 4;
+
+
+                newFont =
+                    Math.min(
+                        newFont,
+                        42
+                    );
+
+
+                cuteBtn.style.fontSize =
+                    newFont + "px";
+
+
+                cuteBtn.classList.remove(
+                    "grow"
+                );
+
+                void cuteBtn.offsetWidth;
+
+                cuteBtn.classList.add(
+                    "grow"
+                );
+
+
+                /* หน้าโกรธเด้งด้านหลัง */
+
+                createAngryFaces();
+
+
+                /* ======================
+                   หลัง GIF หาย
+                ====================== */
+
+                setTimeout(
+                    function () {
+
+                        gifPopup.classList.remove(
+                            "show"
+                        );
+
+
+                        /* ==================
+                           หลังรอบ 1
+                        ================== */
+
+                        if (cuteCount === 1) {
+
+                            question.innerHTML =
+                                "ให้อีกรอบ";
+
+
+                            subtitle.innerHTML =
+                                "ตอบใหม่สิ...";
+
+                        }
+
+
+                        /* ==================
+                           หลังรอบ 2
+                        ================== */
+
+                        else if (
+                            cuteCount === 2
+                        ) {
+
+                            question.innerHTML =
+                                "นี่รอบ 2 ละนะ";
+
+
+                            subtitle.innerHTML =
+                                "ยังจะขี้โม้อีกเหรอ";
+
+                        }
+
+
+                        /* ==================
+                           หลังรอบ 3
+                        ================== */
+
+                        else if (
+                            cuteCount === 3
+                        ) {
+
+                            question.innerHTML =
+                                "นี่รอบ 3 ละนะ";
+
+
+                            subtitle.innerHTML =
+                                "เลิกขี้โม้ได้แระะเข้าใจแมะ";
+
+                        }
+
+
+                        /* ==================
+                           หลังรอบ 4
+                        ================== */
+
+                        else if (
+                            cuteCount === 4
+                        ) {
+
+                            question.innerHTML =
+                                "รอบสุดท้ายละนะ";
+
+
+                            subtitle.innerHTML =
+                                "ตอบดีๆ";
+
+                        }
+
+
+                        /* ==================
+                           รอบ 5 = จบ
+                        ================== */
+
+                        else {
+
+                            question.innerHTML =
+                                "หมดโอกาสตอบละ 💀";
+
+
+                            subtitle.innerHTML =
+                                "สรุปพี่โฮมขี้โม้มากก แบร่";
+
+
+                            character.innerHTML =
+                                "🔥🔥🔥🔥";
+
+
+                            cuteBtn.style.display =
+                                "none";
+
+                            notCuteBtn.style.display =
+                                "none";
+
+                        }
+
+
+                        question.classList.add(
+                            "question-big"
+                        );
+
+
+                    },
+                    1800
+                );
+
+            }
+        );
+
+
+        /* =================================
+           💔 ไม่น่ารัก
+           กดครั้งเดียวแล้วจบ
+        ================================= */
+
+        notCuteBtn.addEventListener(
+            "click",
+            function () {
+
+                if (notCuteClicked)
+                    return;
+
+
+                notCuteClicked = true;
+
+
+                notCuteBtn.disabled =
+                    true;
+
+
+                /* GIF */
+
+                gifImage.src =
+                    notCuteGif;
+
+
+                gifText.innerHTML =
+                    "อืมมมม ใช่สิ้ หนูไม่น่ารัก หึ!! 💔";
+
+
+                character.innerHTML =
+                    "💔";
+
+
+                subtitle.innerHTML =
+                    "งอนแล้วนะ 😒";
+
+
+                gifPopup.classList.add(
+                    "show"
+                );
+
+
+                /* หน้าโกรธ */
+
+                createAngryFaces();
+
+
+                setTimeout(
+                    function () {
+
+                        gifPopup.classList.remove(
+                            "show"
+                        );
+
+
+                        question.innerHTML =
+                            "งอนแล่ว";
+
+
+                        subtitle.innerHTML =
+                            "หมดโอกาสตอบแล้ว!! 💔";
+
+
+                        character.innerHTML =
+                            "💔💢";
+
+
+                        question.classList.add(
+                            "question-big"
+                        );
+
+
+                        /* ปิดปุ่ม */
+
+                        cuteBtn.style.display =
+                            "none";
+
+                        notCuteBtn.style.display =
+                            "none";
+
+
+                    },
+                    1800
+                );
+
+            }
+        );
+
+
+        /* =================================
+           😡 หน้าโกรธลอยขึ้นด้านหลัง
+        ================================= */
+
+        function createAngryFaces() {
+
+            const angryEmojis = [
+
+                "😡",
+                "😤",
+                "🤬",
+                "😠",
+                "💢",
+                "😾",
+                "😒"
+
+            ];
+
+
+            for (
+                let i = 0;
+                i < 22;
+                i++
+            ) {
+
+                setTimeout(
+                    function () {
+
+                        const face =
+                            document.createElement(
+                                "div"
+                            );
+
+
+                        face.className =
+                            "angry";
+
+
+                        face.innerHTML =
+                            angryEmojis[
+                                Math.floor(
+                                    Math.random()
+                                    * angryEmojis.length
+                                )
+                            ];
+
+
+                        face.style.left =
+                            Math.random()
+                            * 100
+                            + "vw";
+
+
+                        face.style.top =
+                            (
+                                75 +
+                                Math.random()
+                                * 25
+                            )
+                            + "vh";
+
+
+                        face.style.fontSize =
+                            (
+                                22 +
+                                Math.random()
+                                * 35
+                            )
+                            + "px";
+
+
+                        face.style.animationDuration =
+                            (
+                                1.6 +
+                                Math.random()
+                                * 1.2
+                            )
+                            + "s";
+
+
+                        document.body.appendChild(
+                            face
+                        );
+
+
+                        setTimeout(
+                            function () {
+
+                                face.remove();
+
+                            },
+                            3000
+                        );
+
+
+                    },
+                    i * 60
+                );
+
+            }
+
+        }
+
+
+        /* =================================
+           📱 กันปุ่มล้นจอ
+        ================================= */
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                const maxWidth =
+                    Math.min(
+                        window.innerWidth * 0.88,
+                        620
+                    );
+
+
+                if (
+                    cuteBtn.offsetWidth
+                    > maxWidth
+                ) {
+
+                    cuteBtn.style.width =
+                        maxWidth + "px";
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
